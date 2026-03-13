@@ -1,28 +1,25 @@
 const SKILLS = [
-  "javascript",
-  "react",
-  "node",
-  "express",
-  "mongodb",
-  "sql",
-  "html",
-  "css",
-  "python",
-  "java",
-  "c",
-  "c++",
-  "git",
-  "docker",
-  "aws"
+  "javascript", "typescript", "react", "angular", "vue",
+  "node", "express", "next.js", "nest.js",
+  "mongodb", "sql", "postgresql", "mysql", "redis",
+  "html", "css", "sass", "tailwind",
+  "python", "django", "flask", "fastapi",
+  "java", "spring", "kotlin",
+  "c", "c++", "c#", "rust", "go",
+  "git", "docker", "kubernetes",
+  "aws", "azure", "gcp",
+  "graphql", "rest", "api",
+  "figma", "linux", "ci/cd", "terraform",
+  "machine learning", "data science", "tensorflow", "pytorch",
 ];
 
 function extractSkills(resumeText, jobText) {
   const resume = resumeText.toLowerCase();
   const job = jobText.toLowerCase();
 
-  const requiredSkills = SKILLS.filter(skill => job.includes(skill));
-  const matchedSkills = requiredSkills.filter(skill => resume.includes(skill));
-  const missingSkills = requiredSkills.filter(skill => !resume.includes(skill));
+  const requiredSkills = SKILLS.filter((skill) => job.includes(skill));
+  const matchedSkills = requiredSkills.filter((skill) => resume.includes(skill));
+  const missingSkills = requiredSkills.filter((skill) => !resume.includes(skill));
 
   const matchScore =
     requiredSkills.length === 0
@@ -32,7 +29,8 @@ function extractSkills(resumeText, jobText) {
   return {
     matchScore,
     matchedSkills,
-    missingSkills
+    missingSkills,
+    totalRequired: requiredSkills.length,
   };
 }
 
